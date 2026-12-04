@@ -13,8 +13,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - run: gradle assembleDebug --no-daemon -p proje
+      - run: |
+          find proje -name settings.gradle.kts
+          cd "$(dirname "$(find proje -name settings.gradle.kts | head -1)")"
+          gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: KaplamaAjan-APK
-          path: proje/app/build/outputs/apk/debug/app-debug.apk
+          path: proje/**/app-debug.apk
